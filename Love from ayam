@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>From Ayam 💞</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffd6e0, #ffe9f3);
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      color: #ff4d6d;
+    }
+    h1 {
+      font-size: 2.5em;
+      text-align: center;
+      margin: 10px;
+    }
+    .panda {
+      font-size: 4em;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    button {
+      background: #ff4d6d;
+      color: white;
+      font-size: 1.2em;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin-top: 20px;
+      box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+    }
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      color: #ff4d6d;
+      font-size: 24px;
+      animation: floatUp 4s linear infinite;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(100vh) scale(1); opacity: 1; }
+      to { transform: translateY(-10vh) scale(0.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="panda">🐼💞🐻</div>
+  <h1>From Ayam ❤️<br>I love you, Sanuu 💋</h1>
+  <button onclick="startGame()">Play a Love Game 💘</button>
+  <div class="hearts"></div>
+
+  <script>
+    // Floating heart animation
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.innerText = '💖';
+      document.querySelector('.hearts').appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }, 400);
+
+    // Simple click hearts game
+    function startGame() {
+      let score = 0;
+      alert('Tap as many hearts as you can in 10 seconds 💞');
+      const gameInterval = setInterval(() => {
+        const h = document.createElement('div');
+        h.className = 'heart';
+        h.innerText = '💗';
+        h.style.left = Math.random() * 90 + 'vw';
+        h.style.top = Math.random() * 80 + 'vh';
+        h.style.fontSize = '40px';
+        h.style.cursor = 'pointer';
+        h.onclick = () => {
+          score++;
+          h.remove();
+        };
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 2000);
+      }, 600);
+
+      setTimeout(() => {
+        clearInterval(gameInterval);
+        alert('You got ' + score + ' hearts 💘\nAyam loves you this much 😍');
+      }, 10000);
+    }
+  </script>
+</body>
+</html>
